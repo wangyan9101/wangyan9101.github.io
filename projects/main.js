@@ -91,4 +91,14 @@
   const initial = entries.find(entry => entry.link.hash === location.hash);
   highlight((initial || entries[0]).link);
   window.addEventListener('load', schedule, {once:true});
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(records => {
+      for (const record of records) {
+        if (!record.isIntersecting) continue;
+        record.target.classList.add('entered');
+        observer.unobserve(record.target);
+      }
+    });
+    for (const item of document.querySelectorAll('.project-detail, .project-hero, .skill-row')) observer.observe(item);
+  }
 })();
