@@ -44,7 +44,7 @@ function patents() {
 }
 
 const titles = {
-  main: '高级三维引擎与编辑器研发工程师',
+  main: '三维引擎与编辑器研发工程师',
   cax: 'C++ 三维工业软件开发工程师',
   web3d: 'Web3D 图形前端开发工程师',
   unity: 'Unity 数字孪生平台开发工程师',
