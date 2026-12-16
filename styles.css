@@ -304,3 +304,16 @@ main > header { padding-top: 26px; }
   font-weight: normal;
   margin: 0.3em 0;
 }
+
+.site-header nav { align-items: center; }
+#versions { margin: 0; }
+#versions[hidden] { display: none; }
+#versions summary { border-color: var(--line); }
+#versions .page-switcher-menu { left: auto; right: 0; width: max-content; max-width: calc(100vw - 32px); }
+#versions a { border: 0; min-height: auto; }
+@media (max-width: 1050px) {
+  .site-header:has(#versions:not([hidden])) { flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+  .site-header nav:has(#versions:not([hidden])) { order: 2; width: 100%; }
+  #versions { position: static; }
+  #versions .page-switcher-menu { right: 16px; top: 100%; }
+}

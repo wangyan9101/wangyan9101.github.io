@@ -1,0 +1,24 @@
+.sheet:first-of-type { font-size: 10pt; line-height: 1.6; }
+.sheet h2 { color: #264d67; border-color: #92a8b6; }
+.intro { margin-top: 4mm; }
+.skills { grid-template-columns: 26mm 1fr; }
+.job a, .toolbar a { color: #264d67; }
+article { break-inside: avoid; margin-top: 4mm; }
+.sheet:first-of-type article { margin-top: 2.5mm; }
+.sheet:last-of-type .job { margin-top: 0; }
+.stack { margin-top: 1mm; }
+li::marker { color: #315b78; }
+@media screen and (max-width: 600px) {
+  .toolbar { align-items: center; gap: 12px; }
+  .print-profile { grid-template-columns: 1fr; }
+  .print-portrait { grid-row: 1; }
+  .skills { grid-template-columns: 1fr; }
+  .sheet { overflow-wrap: anywhere; }
+}
+
+.sheet.relaxed h2 { margin: 6mm 0 3mm; }
+.sheet.relaxed li { margin-bottom: 2.5mm; }
+.sheet:last-of-type { font-size: 10.5pt; line-height: 1.8; }
+.sheet:last-of-type article { margin-top: 6mm; }
+.sheet:last-of-type li { margin-bottom: 2mm; }
+.sheet:last-of-type h2 { margin-top: 8mm; }

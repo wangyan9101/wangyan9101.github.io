@@ -52,8 +52,21 @@
     toggle.setAttribute('aria-label', label);
     toggle.title = label;
   });
-  const switcher = document.querySelector('.page-switcher');
-  if (switcher) {
+  const versions = document.getElementById('versions');
+  const jdtype = new URLSearchParams(location.search).get('jdtype');
+  if (versions && (jdtype === '' || jdtype === '1')) {
+    versions.hidden = false;
+    measure();
+  }
+  function openVersions() {
+    if (versions && !versions.hidden && location.hash === '#versions') {
+      versions.open = true;
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+  openVersions();
+  window.addEventListener('hashchange', openVersions);
+  for (const switcher of document.querySelectorAll('.page-switcher')) {
     document.addEventListener('click', event => {
       if (!switcher.contains(event.target)) switcher.open = false;
     });
