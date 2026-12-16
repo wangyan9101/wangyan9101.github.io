@@ -22,3 +22,9 @@ li::marker { color: #315b78; }
 .sheet:last-of-type article { margin-top: 6mm; }
 .sheet:last-of-type li { margin-bottom: 2mm; }
 .sheet:last-of-type h2 { margin-top: 8mm; }
+
+.cax-resume .independent-research .job + p { font-size: inherit; color: inherit; }
+.cax-resume .sheet:last-of-type { font-size: 10pt; line-height: 1.6; }
+.cax-resume .sheet:last-of-type article { margin-top: 3mm; }
+.cax-resume .sheet:last-of-type li { margin-bottom: 1mm; }
+.cax-resume .sheet:last-of-type h2 { margin-top: 5mm; }

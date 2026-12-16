@@ -4,7 +4,7 @@
 
 - `/`：正式技术主页与代表项目摘要。
 - `/projects/`：全部 9 个项目的完整介绍，包含研发背景、技术栈、主要工作、价值与状态说明。不是第二份简历。
-- `/resume/print.html`：正式三页 A4 打印页。
+- `/resume/print.html`：正式简历打印入口，打开当前三页 A4 PDF。
 - `/resume/wangyan-resume.pdf`：正式三页 PDF。
 - `/legacy/`：保留旧版视觉风格的技术主页。
 
@@ -20,7 +20,7 @@ python projects/build.py
 
 脚本生成 `projects/index.html` 和公开项目材料 `projects/materials.md`。从 Git 克隆的副本可使用公开材料重新生成项目页。
 
-主页摘要、正式打印版仍为独立内容，必要时同步修改。PDF 不会随 HTML 自动更新。
+主页摘要和正式 PDF 独立维护，必要时同步修改。
 
 ## 预览与发布
 
