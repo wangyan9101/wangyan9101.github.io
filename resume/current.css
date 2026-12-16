@@ -1,0 +1,29 @@
+.sheet, .sheet:first-of-type {
+  font-size: 10pt;
+  line-height: 1.65;
+}
+.sheet h2 {
+  color: #12606b;
+  border-color: #9cb7bc;
+  margin: 5mm 0 3mm;
+}
+.position { color: #12606b; }
+.intro { margin-top: 4mm; }
+.project, .sheet:last-of-type .project {
+  margin: 4mm 0;
+  line-height: 1.65;
+}
+.project p { margin: 1.8mm 0; }
+.project p strong { color: #12606b; }
+.project h3 { color: #193c54; }
+.stack { margin: 1mm 0 2mm; }
+.independent-research .job + p { color: inherit; font-size: inherit; }
+.sheet .job { margin-top: 3mm; }
+.job span { white-space: nowrap; }
+.sheet:first-of-type .job + p { color: inherit; }
+.page-label { margin-bottom: 3mm; }
+@media screen and (max-width: 600px) {
+  .print-profile { grid-template-columns: 1fr; }
+  .job span { white-space: normal; }
+  .sheet { overflow-wrap: anywhere; }
+}
