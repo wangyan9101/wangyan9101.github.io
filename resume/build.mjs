@@ -33,7 +33,7 @@ function work() {
 }
 
 const variantPoints = {
-  runtime: [0, 2], poi: [0, 1, 2], xpanel: [1, 2, 3], xmath: [0, 2],
+  runtime: [0, 1, 2], poi: [0, 1, 2], xpanel: [1, 2, 3], xmath: [0, 2],
   cad: [0, 2, 3], ue4: [0], speedtree: [1, 3, 4], particles: [0, 2, 3],
   tcg: [0], navigation: [0, 1],
 };
@@ -65,12 +65,12 @@ const titles = {
   editor: '三维编辑器与工具链开发工程师',
 };
 const mainPages = [
-  ['RuntimeEditor 与数字孪生平台', ['runtime', 'poi', 'cad', 'navigation']],
-  ['几何算法与三维设计工具', ['xpanel', 'xmath', 'ue4']],
+  ['RuntimeEditor 与数字孪生平台', ['runtime', 'poi', 'cad']],
+  ['几何算法与三维设计工具', ['xpanel', 'xmath', 'ue4', 'navigation']],
   ['自研引擎与渲染工具', ['speedtree', 'particles', 'tcg']],
 ];
 const variantOrders = {
-  cax: ['cad', 'xmath', 'speedtree', 'navigation', 'tcg', 'particles', 'xpanel', 'ue4', 'runtime', 'poi'],
+  cax: ['cad', 'xmath', 'speedtree', 'particles', 'navigation', 'tcg', 'xpanel', 'ue4', 'runtime', 'poi'],
   web3d: ['xpanel', 'xmath', 'ue4', 'runtime', 'cad', 'poi', 'speedtree', 'particles', 'navigation', 'tcg'],
   unity: ['runtime', 'poi', 'cad', 'ue4', 'navigation', 'xpanel', 'xmath', 'speedtree', 'particles', 'tcg'],
   editor: ['runtime', 'xpanel', 'navigation', 'tcg', 'cad', 'ue4', 'xmath', 'poi', 'speedtree', 'particles'],
