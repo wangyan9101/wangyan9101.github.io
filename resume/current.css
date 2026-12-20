@@ -22,6 +22,11 @@
 .job span { white-space: nowrap; }
 .sheet:first-of-type .job + p { color: inherit; }
 .page-label { margin-bottom: 3mm; }
+.variant .project, .variant .sheet:last-of-type .project {
+  margin: 2.4mm 0;
+  line-height: 1.5;
+}
+.variant .project p { margin: .9mm 0; }
 @media screen and (max-width: 600px) {
   .print-profile { grid-template-columns: 1fr; }
   .job span { white-space: normal; }

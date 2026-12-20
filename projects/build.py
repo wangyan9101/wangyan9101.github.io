@@ -1,76 +1,56 @@
-"""Build the complete project page from the supplied Markdown. No dependencies."""
-from pathlib import Path
-import re
-from html import escape
+"""Build the public project index from the shared resume snapshot."""
 from hashlib import sha256
-root=Path(__file__).resolve().parent
-local_source = root.parent / 'Requirements/SourceData/工作经历与项目材料.md'
-public_source = root / 'materials.md'
-source = local_source if local_source.is_file() else public_source
-text = source.read_text(encoding='utf-8-sig')
-text = re.sub(r'^##### (?:POI Agent|面向 Agent 的 POI 编辑工具接口) 实现材料[^\n]*\n.*?(?=^\*\*项目价值：\*\*|^#### |\Z)', '', text, flags=re.M | re.S)
-ids=['unity-editor','poi','cad-bim','web-design','ue4','speedtree','particles','tcg','navigation']
-projects=[]
-for match in re.finditer(r'^#### 项目[^：]+：(.+)\n([\s\S]*?)(?=^#### |^### |^## |\Z)',text,re.M):
- title,body=match.groups()
- # A section boundary can leave the following employer's date out of the project.
- projects.append((title.strip(),body.strip()))
-assert len(projects)==9
-if source == local_source:
- # Publish only content rendered on the project page.
- project_text = '\n\n'.join(
-  f'#### 项目{number}：{title}\n\n{body}'
-  for number, (title, body) in enumerate(projects, start=1)
- )
- project_text = re.sub(r'MFC[、/]?\s*', '', project_text)
- public_source.write_text('\n'.join(line.rstrip() for line in project_text.splitlines()) + '\n', encoding='utf-8')
-# Keep stable anchors while ordering the timeline by project start date.
-ordered=sorted(zip(ids,projects), key=lambda entry: re.search(r'\*\*项目时间：\*\* (\d{4}\.\d{2})',entry[1][1]).group(1), reverse=True)
-ids,projects=map(list,zip(*ordered))
+from html import escape
+import json
+from pathlib import Path
+import runpy
 
-def inline(s):
- s=re.sub(r'MFC[、/]?\s*','',s)
- return re.sub(r'\*\*(.*?)\*\*',r'<strong>\1</strong>',escape(s))
-def render(body):
- out=[];listing=False
- for line in body.splitlines():
-  line=line.strip()
-  if not line:continue
-  match=re.match(r'^\d+\. (.+)',line)
-  if match:
-   if not listing:out.append('<ol>');listing=True
-   out.append('<li>'+inline(match[1])+'</li>')
-  else:
-   if listing:out.append('</ol>');listing=False
-   # Project headings and all factual source paragraphs remain visible.
-   out.append('<p>'+inline(line)+'</p>')
- if listing:out.append('</ol>')
- return ''.join(out)
+root = Path(__file__).resolve().parent
+resume = root.parent / 'resume'
+runpy.run_path(str(resume / 'sync-content.py'), run_name='__main__')
+content = json.loads((resume / 'content.json').read_text(encoding='utf-8'))
+details = content['projectDetails']
+projects = sorted(details.values(), key=lambda item: item['date'], reverse=True)
+ids = [item['id'] for item in projects]
 
-def phase(i):
- date=re.search(r'\*\*项目时间：\*\* (.+)',projects[i][1]).group(1)
- tech={'unity-editor':'Unity / C#','poi':'Unity / 数字孪生','cad-bim':'CAD / Revit / Unity','web-design':'TypeScript / Three.js','ue4':'UE4 / Slate / UMG','speedtree':'C++ / DirectX / HLSL','particles':'C++ / 粒子系统 / GLSL ES','tcg':'C++ / 场景编辑器','navigation':'C++ / 导航编辑器'}[ids[i]]
- return escape(date)+' · '+tech
+
+def phase(item):
+    return escape(item['date']) + ' · ' + escape(item['stack'])
+
+
+def markdown_summary(item):
+    lines = item['summary'] + ['', '主要工作'] + ['- ' + line for line in item['work']]
+    lines += ['', '技术亮点'] + ['- ' + line for line in item['highlights']]
+    if item.get('note'):
+        lines += ['', item['note']]
+    return '\n'.join(lines)
+
+
+materials = ['# 项目公开材料']
+for i, item in enumerate(details.values(), start=1):
+    materials.append(f"#### 项目{i}：{item['title']}\n\n**项目时间：** {item['date']}\n\n"
+                     f"**技术栈：** {item['stack']}\n\n{markdown_summary(item)}")
+(root / 'materials.md').write_text('\n\n'.join(materials) + '\n', encoding='utf-8')
 
 categories={'unity-editor':['Editor'],'poi':['Digital Twin','Editor'],'cad-bim':['Geometry','Digital Twin','Editor'],'web-design':['Geometry','Editor'],'ue4':['Geometry'],'speedtree':['Graphics'],'particles':['Graphics'],'tcg':['Editor'],'navigation':['Editor']}
-filters='<div class="project-filters" role="group" aria-label="项目分类筛选">'+''.join('<button type="button" data-filter="'+value+'" aria-pressed="'+('true' if value=='all' else 'false')+'">'+label+'</button>' for value,label in [('all','全部项目'),('Graphics','Graphics'),('Editor','Editor'),('Geometry','Geometry'),('Digital Twin','Digital Twin')])+'</div><p class="filter-status" role="status" aria-live="polite">显示全部 9 个项目</p>'
-toc=''.join('<a class="project-nav-item'+(' is-active' if i==0 else '')+'" data-categories="'+'|'.join(categories[ident])+'" href="#'+ident+'"'+(' aria-current="location"' if i==0 else '')+'><span class="nav-title">'+escape(title)+'</span><span class="nav-meta" aria-hidden="'+('false' if i==0 else 'true')+'"><span>'+phase(i)+'</span></span></a>' for i,(ident,(title,_)) in enumerate(zip(ids,projects)))
-def render_project(body):
- department = re.search(r'^\*\*项目部门：\*\* (.+)$', body, re.M)
- if department:
-  body = body.replace(department[0], '', 1)
-  company = '北京像素软件科技股份有限公司' if department[1] in ('寻仙项目组', '引擎技术平台') else '苏州苏高新数字科技有限公司'
-  return '<p class="project-department">'+company+' · '+escape(department[1])+'</p>'+render(body)
- return render(body)
+filters='<div class="project-filters" role="group" aria-label="项目分类筛选">'+''.join('<button type="button" data-filter="'+value+'" aria-pressed="'+('true' if value=='all' else 'false')+'">'+label+'</button>' for value,label in [('all','全部项目'),('Graphics','Graphics'),('Editor','Editor'),('Geometry','Geometry'),('Digital Twin','Digital Twin')])+'</div><p class="filter-status" role="status" aria-live="polite">显示全部 '+str(len(projects))+' 个项目</p>'
+toc=''.join('<a class="project-nav-item'+(' is-active' if i==0 else '')+'" data-categories="'+'|'.join(categories[ident])+'" href="#'+ident+'"'+(' aria-current="location"' if i==0 else '')+'><span class="nav-title">'+escape(item['title'])+'</span><span class="nav-meta" aria-hidden="'+('false' if i==0 else 'true')+'"><span>'+phase(item)+'</span></span></a>' for i,(ident,item) in enumerate(zip(ids,projects)))
 
-def project_card(index, ident, title, body):
+def render_project(item):
+    intro = ''.join(f'<p>{escape(line)}</p>' for line in item['summary'])
+    work = ''.join(f'<li>{escape(line)}</li>' for line in item['work'])
+    highlights = ''.join(f'<li>{escape(line)}</li>' for line in item['highlights'])
+    note = f'<p>{escape(item["note"])}</p>' if item.get('note') else ''
+    return intro + '<h3>主要工作</h3><ul>' + work + '</ul><h3>技术亮点</h3><ul>' + highlights + '</ul>' + note
+
+def project_card(ident, item):
  tags = ''.join(f'<span>{escape(label)}</span>' for label in categories[ident])
  return f'''<article class="project-detail" data-categories="{'|'.join(categories[ident])}" id="{ident}">
  <div class="summary-card">
- <div class="summary-front"><div class="category-tags">{tags}</div><h2>{escape(title)}</h2><p class="project-phase">{phase(index)}</p></div>
- </div><div class="project-body">{render_project(body)}</div></article>'''
+ <div class="summary-front"><div class="category-tags">{tags}</div><h2>{escape(item["title"])}</h2><p class="project-phase">{phase(item)}</p></div>
+ </div><div class="project-body">{render_project(item)}</div></article>'''
 
-cards = ''.join(project_card(i, ident, title, body) for i,(ident,(title,body)) in enumerate(zip(ids,projects)))
+cards = ''.join(project_card(ident, item) for ident, item in zip(ids, projects))
 coverage = '<section class="coverage"><h3>技术方向覆盖</h3>'
 for name in ('Editor', 'Geometry', 'Graphics', 'Digital Twin'):
  count = sum(name in group for group in categories.values())
@@ -82,4 +62,4 @@ for asset, target in [('projects/scene.js','./scene.js'),('back-to-top.css','../
  version=sha256((root.parent/asset).read_bytes()).hexdigest()[:12]
  page=page.replace('"'+target+'"','"'+target+'?v='+version+'"')
 (root/'index.html').write_text(page,encoding='utf-8')
-print('Built all 9 complete projects from source Markdown.')
+print(f'Built {len(projects)} public project pages from the shared resume snapshot.')

@@ -1,6 +1,6 @@
 # 王彦 · 技术主页
 
-纯静态 GitHub Pages 网站，无后端，无第三方构建依赖。
+纯静态 GitHub Pages 网站，无后端。网页可直接预览，重新导出 PDF 时使用 Chrome 和 Playwright。
 
 - `/`：正式技术主页与代表项目摘要。
 - `/projects/`：全部 9 个项目的完整介绍，包含研发背景、技术栈、主要工作、价值与状态说明。不是第二份简历。
@@ -12,13 +12,15 @@
 
 ## 项目内容维护
 
-原始项目材料保存在本地的 `Requirements/SourceData/工作经历与项目材料.md`。修改后运行：
+工作数据维护在本地 `Requirements/工作数据/`。确认是否同步后，检查本地事实，再依次生成：
 
 ```powershell
-python projects/build.py
+node resume/build.mjs
+python -X utf8 projects/build.py
+node resume/export.mjs
 ```
 
-脚本生成 `projects/index.html` 和公开项目材料 `projects/materials.md`。从 Git 克隆的副本可使用公开材料重新生成项目页。
+有本地资料时，两个生成入口会从工作数据更新 `resume/content.json`。公开项目页及摘要 `projects/materials.md` 使用同一份快照。只克隆公开仓库时，可以使用随版本保存的快照构建。
 
 主要简历、主页及四个方向的正文由 `resume/content.json` 和 `resume/build.mjs` 同步维护，详见 `resume/README.md`。
 
