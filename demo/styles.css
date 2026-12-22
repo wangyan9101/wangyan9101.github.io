@@ -6,12 +6,12 @@
   margin: 0 0 16px;
 }
 
-.demo-video {
+.demo-player {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
   background: #14181c;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 10px;
 }
