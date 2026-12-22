@@ -4,6 +4,7 @@
 
 - `/`：正式技术主页与代表项目摘要。
 - `/projects/`：全部 9 个项目的完整介绍，包含研发背景、技术栈、主要工作、价值与状态说明。不是第二份简历。
+- `/demo/`：数字孪生演示视频。
 - `/resume/print.html`：正式简历打印入口，打开当前四页 A4 PDF。
 - `/resume/wangyan-resume.pdf`：正式四页 PDF。
 - `/legacy/`：保留旧版视觉风格的技术主页。
@@ -27,10 +28,10 @@ node resume/export.mjs
 ## 预览与发布
 
 ```powershell
-python -m http.server 4173 --bind 127.0.0.1
+python tools/preview.py
 ```
 
-访问 `http://127.0.0.1:4173/` 或 `/projects/`。
+访问 `http://127.0.0.1:4173/`、`/projects/` 或 `/demo/`。本地预览脚本支持视频分段读取，拖动进度条时可直接跳到尚未缓冲的位置。端口被占用时可用 `python tools/preview.py 4174`。
 
 审核后自行提交和推送；目录迁移需要暂存删除的旧路径：
 
