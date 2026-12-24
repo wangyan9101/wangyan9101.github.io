@@ -33,7 +33,7 @@ node resume/export.mjs
 python -m http.server 4173 --bind 127.0.0.1
 ```
 
-需要在演示页拖动本地 MP4 的进度条时，可使用支持分段读取的预览脚本。
+也可使用仓库内的预览脚本。
 
 ```powershell
 python tools/preview.py

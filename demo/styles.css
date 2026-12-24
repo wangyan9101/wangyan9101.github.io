@@ -46,19 +46,3 @@
   border-radius: 999px;
   font-size: 14px;
 }
-
-.demo-local {
-  margin-top: 8px;
-}
-
-.demo-local summary {
-  width: fit-content;
-  margin-bottom: 8px;
-  color: var(--accent);
-  cursor: pointer;
-}
-
-.demo-local summary:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-}
