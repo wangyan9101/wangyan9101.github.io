@@ -3,12 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="王彦的数字孪生项目演示视频。">
+  <meta name="description" content="王彦的数字孪生与 BVH 骨骼动画搜索项目演示视频。">
+  <meta property="og:title" content="王彦 | 演示">
+  <meta property="og:description" content="数字孪生与 BVH 骨骼动画搜索项目演示视频。">
+  <meta property="og:type" content="website">
   <title>王彦 | 演示</title>
   <link rel="icon" href="../projects/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=4226696ec585">
-  <link rel="stylesheet" href="./styles.css?v=a807eae80811">
+  <link rel="stylesheet" href="./styles.css?v=f08c9314a28d">
   <script defer src="../main.js?v=9bc55609fced"></script>
+  <script defer src="./players.js?v=ed5d59cf36e5"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -25,8 +29,31 @@
     <button class="theme-toggle" type="button" aria-label="切换至深色主题" aria-pressed="false" title="切换至深色主题"><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 13.2A8.7 8.7 0 0 1 10.8 3.5a8.7 8.7 0 1 0 9.7 9.7Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
   </div>
   <main id="main" class="demo-main">
-    <h1>数字孪生 Demo 1</h1>
-    <iframe class="demo-player" title="数字孪生 Demo 1" src="https://player.bilibili.com/player.html?bvid=BV1xmUrzwEF8&amp;page=1" scrolling="no" allowfullscreen></iframe>
+    <h1>项目演示</h1>
+    <section aria-labelledby="digital-twin-title">
+      <h2 id="digital-twin-title">数字孪生 1</h2>
+      <a class="demo-cover demo-player" href="https://www.bilibili.com/video/BV1xmUrzwEF8/"
+        data-player-src="https://player.bilibili.com/player.html?bvid=BV1xmUrzwEF8&amp;page=1&amp;autoplay=1"
+        aria-label="播放数字孪生 1（哔哩哔哩）">
+        <img src="../assets/videos/数字孪生1-poster.jpg" alt="">
+        <span>▶ 播放视频</span>
+      </a>
+      <details class="demo-local">
+        <summary>本地 MP4</summary>
+        <video class="demo-player" controls playsinline preload="none"
+          aria-labelledby="digital-twin-title" poster="../assets/videos/数字孪生1-poster.jpg"
+          src="../assets/videos/数字孪生1.mp4"></video>
+      </details>
+    </section>
+    <section aria-labelledby="bvh-title">
+      <h2 id="bvh-title">BVH 骨骼动画搜索</h2>
+      <a class="demo-cover demo-player" href="https://www.bilibili.com/video/BV1LwSxzrEdH/"
+        data-player-src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117839021279158&amp;bvid=BV1LwSxzrEdH&amp;cid=44721770273&amp;p=1&amp;autoplay=1"
+        aria-label="播放 BVH 骨骼动画搜索（哔哩哔哩）">
+        <img src="../assets/videos/BVH骨骼动画搜索.jpeg" alt="" loading="lazy">
+        <span>▶ 播放视频</span>
+      </a>
+    </section>
   </main>
   <footer class="site-footer">
     <span>王彦 · 项目演示</span>

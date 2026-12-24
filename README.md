@@ -27,11 +27,19 @@ node resume/export.mjs
 
 ## 预览与发布
 
+在仓库根目录启动本地预览。
+
+```powershell
+python -m http.server 4173 --bind 127.0.0.1
+```
+
+需要在演示页拖动本地 MP4 的进度条时，可使用支持分段读取的预览脚本。
+
 ```powershell
 python tools/preview.py
 ```
 
-访问 `http://127.0.0.1:4173/`、`/projects/` 或 `/demo/`。本地预览脚本支持视频分段读取，拖动进度条时可直接跳到尚未缓冲的位置。端口被占用时可用 `python tools/preview.py 4174`。
+启动后访问 `http://127.0.0.1:4173/`、`/projects/` 或 `/demo/`。如果 4173 端口已被占用，将启动命令中的 `4173` 改为 `4174`，或运行 `python tools/preview.py 4174`。
 
 审核后自行提交和推送；目录迁移需要暂存删除的旧路径：
 

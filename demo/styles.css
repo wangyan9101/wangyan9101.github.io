@@ -6,6 +6,12 @@
   margin: 0 0 16px;
 }
 
+.demo-main h2 {
+  margin: 28px 0 12px;
+  padding: 0;
+  border: 0;
+}
+
 .demo-player {
   display: block;
   width: 100%;
@@ -14,4 +20,45 @@
   background: #14181c;
   border: 0;
   border-radius: 10px;
+}
+
+.demo-cover {
+  display: grid;
+  position: relative;
+  place-items: center;
+  overflow: hidden;
+}
+
+.demo-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.demo-cover span {
+  position: relative;
+  padding: 6px 16px;
+  color: #fff;
+  background: #14181ce8;
+  border: 1px solid #ffffffb3;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.demo-local {
+  margin-top: 8px;
+}
+
+.demo-local summary {
+  width: fit-content;
+  margin-bottom: 8px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.demo-local summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
